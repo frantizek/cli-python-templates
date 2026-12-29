@@ -98,6 +98,17 @@ python argparse-template/main_argparse.py --help
 python click-template/main_click.py --help  
 ```  
 
+Al migrar de argparse a Click, la opción `--output-file` conserva el nombre
+`output_file` en Python. En argparse lo lees como `args.output_file`; en
+Click lo recibes como parámetro de la función. Si lo llamas `outputfile`,
+Click pasa un argumento de palabra clave inesperado y se produce un `TypeError`.
+
+Para probar ambas versiones desde la raíz del proyecto:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
 #### Para `Typer`:
 
 ```  
